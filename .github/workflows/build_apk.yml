@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract project ZIP
-        run: unzip -o business_manager_source_fixed.zip -d extracted
+        run: unzip -o business_manager_source_fixed-2.zip -d extracted
 
       - name: Set up Java
         uses: actions/setup-java@v4
