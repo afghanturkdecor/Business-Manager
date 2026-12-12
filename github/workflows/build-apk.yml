@@ -1,0 +1,43 @@
+name: Build Android APK
+
+on:
+workflow_dispatch:
+push:
+paths:
+- 'business_manager_source_fixed.zip'
+- '.github/workflows/build-apk.yml'
+
+jobs:
+build:
+runs-on: ubuntu-latest
+
+steps:
+  - name: Checkout repository
+    uses: actions/checkout@v4
+
+  - name: Extract project ZIP
+    run: |
+      unzip -o business_manager_source_fixed.zip -d extracted
+
+  - name: Setup Flutter
+    uses: subosito/flutter-action@v2
+    with:
+      channel: stable
+
+  - name: Install dependencies
+    working-directory: extracted/business_manager/flutter_app
+    run: flutter pub get
+
+  - name: Analyze project
+    working-directory: extracted/business_manager/flutter_app
+    run: flutter analyze
+
+  - name: Build APK
+    working-directory: extracted/business_manager/flutter_app
+    run: flutter build apk --release
+
+  - name: Upload APK
+    uses: actions/upload-artifact@v4
+    with:
+      name: Business-Manager-APK
+      path: extracted/business_manager/flutter_app/build/app/outputs/flutter-apk/app-release.apk
