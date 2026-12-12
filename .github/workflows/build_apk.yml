@@ -17,6 +17,11 @@ jobs:
       - name: Extract project ZIP
         run: unzip -o business_manager_source_fixed-2.zip -d extracted
 
+      - name: Fix intl dependency
+        working-directory: extracted/business_manager/flutter_app
+        run: |
+          sed -i 's/intl: \^0.19.0/intl: ^0.20.3/' pubspec.yaml
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
