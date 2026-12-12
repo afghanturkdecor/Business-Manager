@@ -4,7 +4,7 @@ on:
 workflow_dispatch:
 push:
 paths:
-- 'business_manager_source_fixed.zip'
+- 'business_manager_source_fixed-2.zip'
 - '.github/workflows/build-apk.yml'
 
 jobs:
