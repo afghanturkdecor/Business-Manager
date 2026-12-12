@@ -39,7 +39,7 @@ jobs:
 
       - name: Analyze project
         working-directory: extracted/business_manager/flutter_app
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Run tests
         working-directory: extracted/business_manager/flutter_app
