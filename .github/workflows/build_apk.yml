@@ -1,0 +1,47 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          unzip -o business_manager_source_fixed.zip -d extracted
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install dependencies
+        working-directory: extracted/business_manager/flutter_app
+        run: flutter pub get
+
+      - name: Analyze code
+        working-directory: extracted/business_manager/flutter_app
+        run: flutter analyze
+
+      - name: Run tests
+        working-directory: extracted/business_manager/flutter_app
+        run: flutter test
+
+      - name: Build APK
+        working-directory: extracted/business_manager/flutter_app
+        run: flutter build apk --release
+
+      - name: Upload APK
